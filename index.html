@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altavista Propiedades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #F7F5F0; color: #0D1B2A; overflow-x: hidden; }
+
+  /* ── VARIABLES ── */
+  :root {
+    --navy: #0D1B2A;
+    --gold: #C9A84C;
+    --cream: #F7F5F0;
+    --stone: #8A9BB0;
+    --mint: #E8F4F1;
+    --white: #ffffff;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--navy);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; position: sticky; top: 0; z-index: 200;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 21px; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; }
+  .nav-logo span { color: #fff; font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--stone); font-size: 12px; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 600; padding: 9px 22px; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border: none; transition: opacity .2s; }
+  .nav-cta:hover { opacity: 0.88; }
+  .nav-hamburger { display: none; background: none; border: none; color: var(--stone); font-size: 24px; cursor: pointer; }
+
+  /* ── SECTIONS (pages) ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 90px 3rem 0;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 40%; height: 100%;
+    background: rgba(201,168,76,0.04);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 52px; font-weight: 700; line-height: 1.05; margin-bottom: 1.5rem; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub { color: var(--stone); font-size: 15px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; max-width: 440px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; padding-bottom: 3rem; }
+  .btn-primary { background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 600; padding: 14px 30px; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border: none; transition: opacity .2s; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost { border: 1px solid rgba(201,168,76,0.45); color: var(--gold); font-size: 13px; padding: 14px 30px; border-radius: 2px; background: transparent; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: background .2s; }
+  .btn-ghost:hover { background: rgba(201,168,76,0.08); }
+  .hero-cards { display: flex; flex-direction: column; gap: 14px; padding-bottom: 2.5rem; }
+  .hero-card {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+    cursor: pointer; transition: border-color .2s;
+  }
+  .hero-card:hover { border-color: var(--gold); }
+  .hero-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .hero-card-body { background: rgba(201,168,76,0.08); padding: 0.85rem 1rem; }
+  .hero-card-tag { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .hero-card-title { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .hero-card-sub { color: var(--stone); font-size: 12px; margin-bottom: 6px; }
+  .hero-card-price { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 18px; font-weight: 700; }
+
+  /* ── STATS ── */
+  .stats-strip {
+    background: var(--gold);
+    padding: 1.5rem 3rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--navy); }
+  .stat-lbl { font-size: 11px; color: rgba(13,27,42,0.6); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* ── SEARCH ── */
+  .search-section { background: var(--white); padding: 2.5rem 3rem; border-bottom: 1px solid rgba(13,27,42,0.08); }
+  .search-section h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 1.5rem; }
+  .search-bar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 14px; align-items: end; max-width: 1100px; }
+  .sf label { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+  .sf select, .sf input {
+    width: 100%; border: 1px solid rgba(13,27,42,0.15); border-radius: 2px;
+    padding: 11px 14px; font-size: 13px; color: var(--navy); background: var(--white);
+    font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s;
+  }
+  .sf select:focus, .sf input:focus { border-color: var(--gold); }
+  .btn-search { background: var(--navy); color: var(--gold); font-size: 12px; font-weight: 600; padding: 11px 26px; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; height: 44px; white-space: nowrap; transition: opacity .2s; }
+  .btn-search:hover { opacity: 0.85; }
+
+  /* ── PROPERTIES GRID ── */
+  .props-section { padding: 3.5rem 3rem; max-width: 1300px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+  .section-link { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; cursor: pointer; background: none; border: none; }
+  .section-link:hover { text-decoration: underline; }
+  .props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.75rem; }
+
+  .prop-card {
+    background: var(--white); border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(13,27,42,0.08); cursor: pointer;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .prop-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(13,27,42,0.10); }
+  .prop-img { height: 210px; position: relative; overflow: hidden; }
+  .prop-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+  .prop-card:hover .prop-img img { transform: scale(1.05); }
+  .prop-badge { position: absolute; top: 14px; left: 14px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 4px 11px; border-radius: 2px; }
+  .badge-venta { background: var(--navy); color: var(--gold); }
+  .badge-alquiler { background: var(--gold); color: var(--navy); }
+  .badge-nuevo { background: #1D9E75; color: #fff; }
+  .prop-fav {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.92); width: 34px; height: 34px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: none; transition: background .2s;
+  }
+  .prop-fav:hover { background: #fff; }
+  .prop-fav i { font-size: 16px; color: var(--stone); transition: color .2s; }
+  .prop-fav.liked i { color: #e24b4a; }
+  .prop-body { padding: 1.3rem; }
+  .prop-price { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .prop-title { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; line-height: 1.4; }
+  .prop-loc { font-size: 12px; color: var(--stone); margin-bottom: 1rem; display: flex; align-items: center; gap: 4px; }
+  .prop-specs { display: flex; gap: 1rem; padding-top: 1rem; border-top: 1px solid rgba(13,27,42,0.06); }
+  .spec { font-size: 12px; color: var(--stone); display: flex; align-items: center; gap: 4px; }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--navy); padding: 3.5rem 3rem; }
+  .services-inner { max-width: 1100px; margin: 0 auto; }
+  .services-eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .services-section .section-title { color: var(--cream); margin-bottom: 0.5rem; }
+  .services-sub { color: var(--stone); font-size: 14px; margin-bottom: 2.5rem; font-weight: 300; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+  .service-card { border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; padding: 1.75rem; cursor: default; transition: border-color .2s, background .2s; }
+  .service-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .service-icon { font-size: 30px; color: var(--gold); margin-bottom: 1rem; }
+  .service-name { color: var(--cream); font-size: 14px; font-weight: 500; margin-bottom: 0.5rem; }
+  .service-desc { color: var(--stone); font-size: 12px; line-height: 1.65; font-weight: 300; }
+
+  /* ── AGENTS FLIP ── */
+  .agents-section { padding: 3.5rem 3rem; background: var(--cream); }
+  .agents-inner { max-width: 1100px; margin: 0 auto; }
+  .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.75rem; }
+
+  .agent-flip { perspective: 900px; height: 290px; cursor: pointer; }
+  .agent-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4,0.2,0.2,1); }
+  .agent-flip:hover .agent-flip-inner { transform: rotateY(180deg); }
+
+  .agent-face, .agent-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; overflow: hidden; border: 1px solid rgba(13,27,42,0.10); }
+  .agent-face { background: var(--white); display: flex; flex-direction: column; align-items: center; }
+  .agent-face-img { width: 100%; height: 180px; object-fit: cover; object-position: top center; display: block; }
+  .agent-face-body { padding: 1rem; text-align: center; width: 100%; }
+  .agent-face-name { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .agent-face-role { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem; }
+  .agent-face-stats { display: flex; justify-content: center; gap: 1.5rem; }
+  .agent-face-stat .v { font-size: 16px; font-weight: 600; color: var(--gold); }
+  .agent-face-stat .l { font-size: 10px; color: var(--stone); text-transform: uppercase; }
+
+  .agent-back { background: var(--navy); transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem 1.5rem; text-align: center; }
+  .agent-back-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--gold); margin-bottom: 1rem; }
+  .agent-back-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--cream); font-weight: 700; margin-bottom: 4px; }
+  .agent-back-role { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+  .agent-back-contacts { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .agent-contact-row { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); border-radius: 4px; padding: 8px 12px; }
+  .agent-contact-row i { font-size: 16px; color: var(--gold); flex-shrink: 0; }
+  .agent-contact-text { font-size: 12px; color: var(--cream); text-align: left; line-height: 1.3; }
+  .agent-contact-label { font-size: 10px; color: var(--stone); text-transform: uppercase; letter-spacing: 0.5px; }
+  .agent-back-btn { margin-top: 1.25rem; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 600; padding: 8px 20px; border-radius: 2px; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; width: 100%; transition: opacity .2s; }
+  .agent-back-btn:hover { opacity: 0.85; }
+
+  /* ── CONTACT ── */
+  .contact-section { padding: 3.5rem 3rem; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 1rem; }
+  .contact-info p { color: var(--stone); font-size: 14px; line-height: 1.75; margin-bottom: 2rem; font-weight: 300; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.25rem; }
+  .contact-detail i { font-size: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .contact-detail-text .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--stone); margin-bottom: 2px; }
+  .contact-detail-text .val { font-size: 14px; color: var(--navy); font-weight: 500; }
+  .contact-form { background: var(--white); border: 1px solid rgba(13,27,42,0.1); border-radius: 4px; padding: 2rem; }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; border: 1px solid rgba(13,27,42,0.15); border-radius: 2px;
+    padding: 10px 14px; font-size: 13px; color: var(--navy);
+    font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s; background: var(--white);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .btn-submit { width: 100%; background: var(--navy); color: var(--gold); font-size: 13px; font-weight: 600; padding: 14px; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-top: 4px; transition: opacity .2s; }
+  .btn-submit:hover { opacity: 0.85; }
+  .form-success { display: none; text-align: center; padding: 1.5rem 0; }
+  .form-success i { font-size: 40px; color: #1D9E75; margin-bottom: 1rem; display: block; }
+  .form-success p { color: var(--stone); font-size: 14px; }
+
+  /* ── ADMIN LOGIN ── */
+  .admin-login-wrap { min-height: calc(100vh - 68px); background: var(--navy); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .admin-login-box { background: var(--white); border-radius: 6px; padding: 3rem 2.5rem; width: 100%; max-width: 400px; border-top: 4px solid var(--gold); }
+  .login-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 0.5rem; }
+  .login-logo span { color: var(--navy); }
+  .login-subtitle { text-align: center; font-size: 12px; color: var(--stone); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2.5rem; }
+  .login-field { margin-bottom: 1.25rem; }
+  .login-field label { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
+  .login-field input { width: 100%; border: 1px solid rgba(13,27,42,0.2); border-radius: 3px; padding: 12px 14px; font-size: 14px; color: var(--navy); font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s; }
+  .login-field input:focus { border-color: var(--gold); }
+  .login-error { display: none; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 3px; padding: 10px 14px; font-size: 13px; color: #b91c1c; margin-bottom: 1rem; align-items: center; gap: 8px; }
+  .btn-login { width: 100%; background: var(--navy); color: var(--gold); font-size: 13px; font-weight: 600; padding: 14px; border: none; border-radius: 3px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: opacity .2s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-login:hover { opacity: 0.85; }
+  .login-hint { text-align: center; font-size: 12px; color: var(--stone); margin-top: 1.5rem; }
+  .login-hint span { color: var(--gold); font-weight: 500; }
+
+  /* ── ADMIN ── */
+  .admin-section { background: var(--mint); padding: 3.5rem 3rem; }
+  .admin-inner-wrap { max-width: 1000px; margin: 0 auto; }
+  .admin-panel { background: var(--white); border-radius: 4px; border: 1px solid rgba(13,27,42,0.1); overflow: hidden; }
+  .admin-topbar { background: var(--navy); padding: 14px 1.75rem; display: flex; align-items: center; gap: 12px; }
+  .admin-topbar-title { color: var(--cream); font-size: 13px; font-weight: 500; }
+  .admin-topbar-badge { background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .admin-topbar-user { color: var(--stone); font-size: 12px; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .btn-logout { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); font-size: 11px; padding: 5px 12px; border-radius: 2px; cursor: pointer; letter-spacing: 0.5px; transition: all .2s; }
+  .btn-logout:hover { background: rgba(201,168,76,0.25); }
+  .admin-layout { display: grid; grid-template-columns: 200px 1fr; min-height: 480px; }
+  .admin-sidebar { background: #F7F5F0; border-right: 1px solid rgba(13,27,42,0.08); }
+  .admin-menu-item { padding: 11px 1.25rem; font-size: 12px; color: var(--stone); cursor: pointer; display: flex; align-items: center; gap: 9px; text-transform: uppercase; letter-spacing: 0.5px; border-left: 3px solid transparent; transition: all .15s; }
+  .admin-menu-item:hover { color: var(--navy); background: rgba(13,27,42,0.04); }
+  .admin-menu-item.active { background: var(--white); color: var(--navy); border-left-color: var(--gold); font-weight: 500; }
+  .admin-content { padding: 1.75rem; }
+  .admin-content-title { font-size: 12px; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(13,27,42,0.08); }
+  .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .af label { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
+  .af input, .af select, .af textarea {
+    width: 100%; border: 1px solid rgba(13,27,42,0.15); border-radius: 2px;
+    padding: 9px 12px; font-size: 13px; color: var(--navy); font-family: 'Inter', sans-serif; background: var(--white);
+    outline: none; transition: border-color .2s;
+  }
+  .af input:focus, .af select:focus, .af textarea:focus { border-color: var(--gold); }
+  .af.full { grid-column: span 2; }
+  .upload-zone { border: 2px dashed rgba(201,168,76,0.4); border-radius: 4px; padding: 1.75rem; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+  .upload-zone:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .upload-icon { font-size: 30px; color: var(--gold); margin-bottom: 0.5rem; }
+  .upload-text { font-size: 12px; color: var(--stone); }
+  .btn-publish { background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 600; padding: 11px 26px; border: none; border-radius: 2px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; margin-top: 1.25rem; transition: opacity .2s; display: flex; align-items: center; gap: 8px; }
+  .btn-publish:hover { opacity: 0.88; }
+
+  /* Props list in admin */
+  .admin-props-list { display: flex; flex-direction: column; gap: 12px; }
+  .admin-prop-row { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid rgba(13,27,42,0.08); border-radius: 4px; transition: border-color .2s; }
+  .admin-prop-row:hover { border-color: var(--gold); }
+  .admin-prop-row img { width: 64px; height: 48px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+  .admin-prop-info { flex: 1; }
+  .admin-prop-title { font-size: 13px; font-weight: 500; color: var(--navy); }
+  .admin-prop-meta { font-size: 11px; color: var(--stone); margin-top: 2px; }
+  .admin-prop-price { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); font-weight: 700; margin-right: 8px; }
+  .admin-prop-actions { display: flex; gap: 8px; }
+  .btn-icon { background: none; border: 1px solid rgba(13,27,42,0.12); border-radius: 2px; padding: 5px 8px; cursor: pointer; color: var(--stone); font-size: 15px; transition: all .15s; }
+  .btn-icon:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-icon.danger:hover { border-color: #e24b4a; color: #e24b4a; }
+
+  /* ── MODAL ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(13,27,42,0.75); z-index: 500; align-items: center; justify-content: center; padding: 2rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 4px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .modal-img { width: 100%; height: 300px; object-fit: cover; display: block; }
+  .modal-body { padding: 2rem; }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+  .modal-price { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); font-weight: 700; }
+  .modal-title { font-size: 16px; font-weight: 500; color: var(--navy); margin-top: 4px; }
+  .modal-close { background: none; border: 1px solid rgba(13,27,42,0.15); border-radius: 2px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--stone); font-size: 18px; flex-shrink: 0; transition: all .15s; }
+  .modal-close:hover { border-color: var(--navy); color: var(--navy); }
+  .modal-specs { display: flex; gap: 2rem; padding: 1rem 0; border-top: 1px solid rgba(13,27,42,0.08); border-bottom: 1px solid rgba(13,27,42,0.08); margin-bottom: 1.5rem; }
+  .modal-spec { text-align: center; }
+  .modal-spec .val { font-size: 18px; font-weight: 600; color: var(--navy); }
+  .modal-spec .lbl { font-size: 11px; color: var(--stone); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .modal-desc { font-size: 14px; color: #4a5568; line-height: 1.75; margin-bottom: 1.5rem; font-weight: 300; }
+  .modal-footer { display: flex; gap: 12px; }
+  .btn-contact-modal { flex: 1; background: var(--navy); color: var(--gold); font-size: 13px; font-weight: 600; padding: 13px; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: opacity .2s; }
+  .btn-contact-modal:hover { opacity: 0.85; }
+  .btn-wa { flex: 1; background: #25D366; color: #fff; font-size: 13px; font-weight: 600; padding: 13px; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity .2s; }
+  .btn-wa:hover { opacity: 0.88; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); padding: 3.5rem 3rem 1.75rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; max-width: 1100px; margin: 0 auto 2.5rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 22px; font-weight: 700; margin-bottom: 1rem; }
+  .footer-desc { font-size: 13px; color: var(--stone); line-height: 1.75; font-weight: 300; }
+  .footer-heading { font-size: 11px; color: var(--cream); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; font-weight: 500; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 9px; }
+  .footer-links a { font-size: 13px; color: var(--stone); text-decoration: none; cursor: pointer; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .footer-copy { font-size: 12px; color: rgba(138,155,176,0.6); }
+  .footer-tagline { font-size: 11px; color: rgba(201,168,76,0.5); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--navy); color: var(--cream); font-size: 13px; padding: 12px 20px; border-radius: 4px; border-left: 3px solid var(--gold); z-index: 999; transform: translateY(80px); opacity: 0; transition: all .3s; display: flex; align-items: center; gap: 10px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── NOSOTROS ── */
+  .about-section { padding: 3.5rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem; }
+  .about-img { border-radius: 4px; overflow: hidden; height: 380px; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+  .about-title { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 1.25rem; line-height: 1.2; }
+  .about-text { color: var(--stone); font-size: 14px; line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+  .about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .value-card { background: var(--white); border: 1px solid rgba(13,27,42,0.08); border-radius: 4px; padding: 1.5rem; text-align: center; }
+  .value-icon { font-size: 28px; color: var(--gold); margin-bottom: 0.75rem; }
+  .value-name { font-size: 14px; font-weight: 500; margin-bottom: 0.5rem; }
+  .value-desc { font-size: 12px; color: var(--stone); line-height: 1.6; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+    .hero { padding: 60px 1.5rem 0; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-cards { display: none; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); gap: 1rem; padding: 1.5rem; }
+    .search-bar { grid-template-columns: 1fr 1fr; }
+    .search-section { padding: 2rem 1.5rem; }
+    .props-section { padding: 2.5rem 1.5rem; }
+    .services-section { padding: 2.5rem 1.5rem; }
+    .agents-section { padding: 2.5rem 1.5rem; }
+    .contact-section { padding: 2.5rem 1.5rem; grid-template-columns: 1fr; }
+    .admin-section { padding: 2.5rem 1.5rem; }
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { display: flex; overflow-x: auto; }
+    .about-section { padding: 2.5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-values { grid-template-columns: 1fr; }
+    footer { padding: 2.5rem 1.5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" href="#" onclick="showPage('inicio'); return false;">Altavista <span>Propiedades</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('inicio'); return false;" data-page="inicio" class="active">Inicio</a></li>
+    <li><a href="#" onclick="showPage('propiedades'); return false;" data-page="propiedades">Propiedades</a></li>
+    <li><a href="#" onclick="showPage('nosotros'); return false;" data-page="nosotros">Nosotros</a></li>
+    <li><a href="#" onclick="showPage('agentes'); return false;" data-page="agentes">Agentes</a></li>
+    <li><a href="#" onclick="showPage('admin'); return false;" data-page="admin">Admin</a></li>
+    <li><a href="#" onclick="showPage('contacto'); return false;" data-page="contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contacto')">Consultar ahora</button>
+  <button class="nav-hamburger" aria-label="Menú"><i class="ti ti-menu-2"></i></button>
+</nav>
+
+<!-- ══════════════════════════════ INICIO ══════════════════════════════ -->
+<div id="page-inicio" class="page active">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">Desde 1998 · Asunción, Paraguay</p>
+        <h1>Tu próximo<br>hogar te<br><em>espera aquí</em></h1>
+        <p class="hero-sub">Más de 25 años conectando familias con propiedades de primera. Compra, venta y alquiler con respaldo profesional en todo el país.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('propiedades')">Ver propiedades</button>
+          <button class="btn-ghost" onclick="showPage('contacto')">Hablar con un agente</button>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card" onclick="openModal(0)">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Penthouse Carmelitas">
+          <div class="hero-card-body">
+            <div class="hero-card-tag">Destacado del mes</div>
+            <div class="hero-card-title">Penthouse en Carmelitas</div>
+            <div class="hero-card-sub">Vista panorámica · 3 dorm · 220m²</div>
+            <div class="hero-card-price">USD 485.000</div>
+          </div>
+        </div>
+        <div class="hero-card" onclick="openModal(3)">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Casa en Luque">
+          <div class="hero-card-body">
+            <div class="hero-card-tag">Nueva incorporación</div>
+            <div class="hero-card-title">Casa con piscina en Luque</div>
+            <div class="hero-card-sub">Jardín · 5 dorm · 600m²</div>
+            <div class="hero-card-price">USD 620.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div><div class="stat-num">1.240+</div><div class="stat-lbl">Propiedades activas</div></div>
+    <div><div class="stat-num">4.800</div><div class="stat-lbl">Clientes satisfechos</div></div>
+    <div><div class="stat-num">28</div><div class="stat-lbl">Agentes expertos</div></div>
+    <div><div class="stat-num">25</div><div class="stat-lbl">Años de experiencia</div></div>
+  </div>
+
+  <section class="search-section">
+    <h2>Encontrá tu propiedad ideal</h2>
+    <div class="search-bar">
+      <div class="sf"><label>Ubicación o barrio</label><input type="text" id="search-loc" placeholder="Ej: Villa Morra, Luque, Asunción..."></div>
+      <div class="sf"><label>Operación</label><select id="search-op"><option value="">Todos</option><option>Venta</option><option>Alquiler</option></select></div>
+      <div class="sf"><label>Tipo de propiedad</label><select id="search-tipo"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option></select></div>
+      <div class="sf"><label>Precio máximo</label><select id="search-precio"><option value="">Sin límite</option><option value="200000">USD 200.000</option><option value="400000">USD 400.000</option><option value="650000">USD 650.000</option></select></div>
+      <button class="btn-search" onclick="doSearch()"><i class="ti ti-search"></i> Buscar</button>
+    </div>
+  </section>
+
+  <!-- Propiedades destacadas en inicio -->
+  <section class="props-section">
+    <div class="section-header">
+      <h2 class="section-title">Propiedades destacadas</h2>
+      <button class="section-link" onclick="showPage('propiedades')">Ver todas <i class="ti ti-arrow-right"></i></button>
+    </div>
+    <div class="props-grid" id="grid-inicio"></div>
+  </section>
+
+  <section class="services-section">
+    <div class="services-inner">
+      <p class="services-eyebrow">Lo que ofrecemos</p>
+      <h2 class="section-title">Servicios inmobiliarios</h2>
+      <p class="services-sub">Acompañamiento integral en cada etapa de tu inversión.</p>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon"><i class="ti ti-building-estate"></i></div><div class="service-name">Compra y venta</div><div class="service-desc">Asesoramiento completo para encontrar o vender tu propiedad al mejor precio.</div></div>
+        <div class="service-card"><div class="service-icon"><i class="ti ti-key"></i></div><div class="service-name">Alquileres</div><div class="service-desc">Gestión completa del proceso de alquiler residencial y comercial.</div></div>
+        <div class="service-card"><div class="service-icon"><i class="ti ti-chart-line"></i></div><div class="service-name">Tasaciones</div><div class="service-desc">Valuación profesional respaldada por análisis de mercado actualizado.</div></div>
+        <div class="service-card"><div class="service-icon"><i class="ti ti-file-certificate"></i></div><div class="service-name">Gestión legal</div><div class="service-desc">Tramitación de escrituras, contratos y toda la documentación necesaria.</div></div>
+        <div class="service-card"><div class="service-icon"><i class="ti ti-layout-dashboard"></i></div><div class="service-name">Inversiones</div><div class="service-desc">Portafolio de oportunidades para inversores locales e internacionales.</div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /inicio -->
+
+<!-- ══════════════════════════════ PROPIEDADES ══════════════════════════════ -->
+<div id="page-propiedades" class="page">
+  <section class="search-section">
+    <h2>Todas las propiedades</h2>
+    <div class="search-bar">
+      <div class="sf"><label>Ubicación o barrio</label><input type="text" id="p-loc" placeholder="Ej: Villa Morra, Luque..."></div>
+      <div class="sf"><label>Operación</label><select id="p-op"><option value="">Todos</option><option>Venta</option><option>Alquiler</option></select></div>
+      <div class="sf"><label>Tipo</label><select id="p-tipo"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option></select></div>
+      <div class="sf"><label>Precio máximo</label><select id="p-precio"><option value="">Sin límite</option><option value="200000">USD 200.000</option><option value="400000">USD 400.000</option><option value="650000">USD 650.000</option></select></div>
+      <button class="btn-search" onclick="filterProps()"><i class="ti ti-search"></i> Filtrar</button>
+    </div>
+  </section>
+  <section class="props-section">
+    <div class="section-header">
+      <h2 class="section-title">Resultados</h2>
+      <span id="results-count" style="font-size:13px; color:var(--stone);"></span>
+    </div>
+    <div class="props-grid" id="grid-propiedades"></div>
+    <p id="no-results" style="display:none; text-align:center; color:var(--stone); padding:3rem 0; font-size:14px;">No se encontraron propiedades con los filtros seleccionados.</p>
+  </section>
+</div>
+
+<!-- ══════════════════════════════ NOSOTROS ══════════════════════════════ -->
+<div id="page-nosotros" class="page">
+  <section class="about-section">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Oficina Altavista">
+      </div>
+      <div>
+        <p class="about-eyebrow">Quiénes somos</p>
+        <h2 class="about-title">Una inmobiliaria construida sobre confianza</h2>
+        <p class="about-text">Altavista Propiedades nació en 1998 con una misión clara: ser el puente más confiable entre las personas y el hogar de sus sueños en Paraguay.</p>
+        <p class="about-text">A lo largo de más de dos décadas, hemos acompañado a miles de familias e inversores en una de las decisiones más importantes de sus vidas, ofreciendo siempre transparencia, experiencia local y un equipo humano comprometido.</p>
+        <p class="about-text">Hoy contamos con 28 agentes especializados, más de 1.200 propiedades activas y presencia en todo el país.</p>
+        <button class="btn-primary" onclick="showPage('contacto')" style="margin-top:1.5rem;">Contactar al equipo</button>
+      </div>
+    </div>
+    <div class="about-values">
+      <div class="value-card"><div class="value-icon"><i class="ti ti-shield-check"></i></div><div class="value-name">Transparencia</div><div class="value-desc">Operamos con total claridad en cada transacción, sin letra chica ni sorpresas.</div></div>
+      <div class="value-card"><div class="value-icon"><i class="ti ti-award"></i></div><div class="value-name">Excelencia</div><div class="value-desc">Cada propiedad y cada cliente reciben el mismo nivel de atención y dedicación.</div></div>
+      <div class="value-card"><div class="value-icon"><i class="ti ti-users"></i></div><div class="value-name">Compromiso</div><div class="value-desc">Nuestro trabajo no termina con la firma. Acompañamos a nuestros clientes siempre.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════ AGENTES ══════════════════════════════ -->
+<div id="page-agentes" class="page">
+  <section class="agents-section" style="min-height:60vh;">
+    <div class="agents-inner">
+      <div class="section-header"><h2 class="section-title">Nuestro equipo</h2><span style="font-size:13px;color:var(--stone);">Pasá el cursor sobre cada tarjeta para ver el contacto</span></div>
+      <div class="agents-grid" id="agents-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════ CONTACTO ══════════════════════════════ -->
+<div id="page-contacto" class="page">
+  <div class="contact-section">
+    <div class="contact-info">
+      <h2 class="section-title">Hablemos</h2>
+      <p style="color:var(--stone); font-size:14px; line-height:1.75; margin-bottom:2rem; font-weight:300;">Nuestro equipo está disponible para asesorarte en cada paso. Completá el formulario o contactanos directamente.</p>
+      <div class="contact-detail"><i class="ti ti-map-pin"></i><div class="contact-detail-text"><div class="label">Dirección</div><div class="val">Av. España 1234, Asunción, Paraguay</div></div></div>
+      <div class="contact-detail"><i class="ti ti-phone"></i><div class="contact-detail-text"><div class="label">Teléfono</div><div class="val">+595 21 555 0100</div></div></div>
+      <div class="contact-detail"><i class="ti ti-mail"></i><div class="contact-detail-text"><div class="label">Email</div><div class="val">info@altavista.com.py</div></div></div>
+      <div class="contact-detail"><i class="ti ti-clock"></i><div class="contact-detail-text"><div class="label">Horario</div><div class="val">Lun–Vie 8:00–18:00 · Sáb 9:00–13:00</div></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>Envianos un mensaje</h3>
+      <div id="contact-form-wrap">
+        <div class="form-row">
+          <div class="form-group"><label>Nombre</label><input type="text" id="c-nombre" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="c-email" placeholder="tu@email.com"></div>
+        </div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="c-tel" placeholder="+595 ..."></div>
+        <div class="form-group"><label>¿Qué buscás?</label><select id="c-interes"><option>Comprar una propiedad</option><option>Alquilar una propiedad</option><option>Vender mi propiedad</option><option>Tasación</option><option>Otro</option></select></div>
+        <div class="form-group"><label>Mensaje</label><textarea rows="4" id="c-msg" placeholder="Contanos en qué podemos ayudarte..."></textarea></div>
+        <button class="btn-submit" onclick="submitContact()">Enviar mensaje</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <i class="ti ti-circle-check"></i>
+        <p>¡Mensaje enviado! Un agente se contactará contigo en menos de 24 horas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ADMIN ══════════════════════════════ -->
+<div id="page-admin" class="page">
+
+  <!-- LOGIN -->
+  <div id="admin-login" class="admin-login-wrap">
+    <div class="admin-login-box">
+      <div class="login-logo">Altavista <span>Admin</span></div>
+      <div class="login-subtitle">Panel de administración</div>
+      <div class="login-field"><label>Usuario</label><input type="text" id="login-user" placeholder="admin" autocomplete="username"></div>
+      <div class="login-field"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()"></div>
+      <div class="login-error" id="login-error"><i class="ti ti-alert-circle"></i> Usuario o contraseña incorrectos.</div>
+      <button class="btn-login" onclick="doLogin()"><i class="ti ti-lock-open"></i> Ingresar al panel</button>
+      <p class="login-hint">Usuario: <span>admin</span> &nbsp;·&nbsp; Contraseña: <span>altavista2025</span></p>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="admin-panel-wrap" style="display:none;">
+  <section class="admin-section">
+    <div class="admin-inner-wrap">
+      <div style="margin-bottom:1.5rem;">
+        <p style="font-size:11px; color:#1D9E75; text-transform:uppercase; letter-spacing:2px; margin-bottom:4px;">Panel de administración</p>
+        <h2 class="section-title">Gestión de propiedades</h2>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-topbar">
+          <i class="ti ti-layout-dashboard" style="color:var(--gold); font-size:18px;"></i>
+          <span class="admin-topbar-title">Altavista Admin</span>
+          <span class="admin-topbar-badge">Admin</span>
+          <div class="admin-topbar-user"><i class="ti ti-user-circle" style="font-size:18px;"></i><span>admin</span><button class="btn-logout" onclick="doLogout()"><i class="ti ti-logout"></i> Salir</button></div>
+        </div>
+        <div class="admin-layout">
+          <div class="admin-sidebar">
+            <div class="admin-menu-item active" onclick="switchAdminTab('nueva')"><i class="ti ti-plus"></i> Nueva</div>
+            <div class="admin-menu-item" onclick="switchAdminTab('lista')"><i class="ti ti-building"></i> Propiedades</div>
+            <div class="admin-menu-item" onclick="switchAdminTab('clientes')"><i class="ti ti-users"></i> Clientes</div>
+            <div class="admin-menu-item" onclick="switchAdminTab('visitas')"><i class="ti ti-calendar"></i> Visitas</div>
+          </div>
+          <div class="admin-content">
+
+            <!-- Tab: nueva propiedad -->
+            <div id="admin-tab-nueva">
+              <div class="admin-content-title">Cargar nueva propiedad</div>
+              <div class="admin-form-grid">
+                <div class="af"><label>Título</label><input type="text" id="a-titulo" placeholder="Ej: Penthouse en Carmelitas"></div>
+                <div class="af"><label>Operación</label><select id="a-op"><option>Venta</option><option>Alquiler</option></select></div>
+                <div class="af"><label>Tipo</label><select id="a-tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Oficina</option></select></div>
+                <div class="af"><label>Precio (USD)</label><input type="number" id="a-precio" placeholder="0"></div>
+                <div class="af"><label>Barrio / Ciudad</label><input type="text" id="a-barrio" placeholder="Ej: Villa Morra, Asunción"></div>
+                <div class="af"><label>Superficie (m²)</label><input type="number" id="a-sup" placeholder="0"></div>
+                <div class="af"><label>Dormitorios</label><input type="number" id="a-dorm" placeholder="0"></div>
+                <div class="af"><label>Baños</label><input type="number" id="a-banos" placeholder="0"></div>
+                <div class="af full"><label>Descripción</label><textarea rows="3" id="a-desc" placeholder="Describí las características principales..."></textarea></div>
+                <div class="af full">
+                  <label>Fotos</label>
+                  <div class="upload-zone">
+                    <div class="upload-icon"><i class="ti ti-photo-up"></i></div>
+                    <div class="upload-text">Arrastrá imágenes o hacé clic para subir · JPG, PNG · Máx. 10 fotos</div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn-publish" onclick="publishProp()"><i class="ti ti-check"></i> Publicar propiedad</button>
+            </div>
+
+            <!-- Tab: lista -->
+            <div id="admin-tab-lista" style="display:none;">
+              <div class="admin-content-title">Propiedades cargadas</div>
+              <div class="admin-props-list" id="admin-list"></div>
+            </div>
+
+            <!-- Tab: clientes -->
+            <div id="admin-tab-clientes" style="display:none;">
+              <div class="admin-content-title">Clientes registrados</div>
+              <p style="color:var(--stone); font-size:13px; padding:2rem 0; text-align:center;">Próximamente: gestión de clientes y CRM integrado.</p>
+            </div>
+
+            <!-- Tab: visitas -->
+            <div id="admin-tab-visitas" style="display:none;">
+              <div class="admin-content-title">Agenda de visitas</div>
+              <p style="color:var(--stone); font-size:13px; padding:2rem 0; text-align:center;">Próximamente: calendario de visitas y seguimiento.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-inner">
+    <img id="modal-img" src="" alt="" class="modal-img">
+    <div class="modal-body">
+      <div class="modal-header">
+        <div>
+          <div class="modal-price" id="modal-price"></div>
+          <div class="modal-title" id="modal-title"></div>
+          <div style="font-size:12px; color:var(--stone); margin-top:4px;" id="modal-loc"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-specs">
+        <div class="modal-spec"><div class="val" id="m-dorm">—</div><div class="lbl">Dormitorios</div></div>
+        <div class="modal-spec"><div class="val" id="m-banos">—</div><div class="lbl">Baños</div></div>
+        <div class="modal-spec"><div class="val" id="m-sup">—</div><div class="lbl">Superficie</div></div>
+        <div class="modal-spec"><div class="val" id="m-op">—</div><div class="lbl">Operación</div></div>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-footer">
+        <button class="btn-contact-modal" onclick="closeModal(); showPage('contacto')">Consultar por esta propiedad</button>
+        <button class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Altavista <span style="font-weight:400; color:var(--stone);">Propiedades</span></div>
+      <p class="footer-desc">Más de 25 años siendo el puente de confianza entre personas y su hogar ideal en Paraguay. Transparencia, profesionalismo y resultados.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Propiedades</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('propiedades')">Casas en venta</a></li>
+        <li><a onclick="showPage('propiedades')">Apartamentos</a></li>
+        <li><a onclick="showPage('propiedades')">Alquileres</a></li>
+        <li><a onclick="showPage('propiedades')">Terrenos</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Empresa</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('nosotros')">Quiénes somos</a></li>
+        <li><a onclick="showPage('agentes')">Nuestro equipo</a></li>
+        <li><a onclick="showPage('contacto')">Trabaja con nosotros</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contacto</div>
+      <ul class="footer-links">
+        <li><a><i class="ti ti-map-pin"></i> Av. España 1234, Asunción</a></li>
+        <li><a><i class="ti ti-phone"></i> +595 21 555 0100</a></li>
+        <li><a><i class="ti ti-mail"></i> info@altavista.com.py</a></li>
+        <li><a><i class="ti ti-brand-whatsapp"></i> WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Altavista Propiedades S.A. — Todos los derechos reservados.</span>
+    <span class="footer-tagline">Confianza · Experiencia · Resultados</span>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──
+const properties = [
+  {
+    id: 0,
+    title: "Penthouse en Torre Carmelitas",
+    price: "USD 485.000",
+    priceNum: 485000,
+    loc: "Carmelitas, Asunción",
+    op: "Venta",
+    tipo: "Apartamento",
+    badge: "badge-venta",
+    badgeTxt: "Venta",
+    dorm: 3, banos: 3, sup: "220m²",
+    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    desc: "Espectacular penthouse en el corazón de Carmelitas con vistas panorámicas a toda la ciudad. Cocina gourmet integrada, living de doble altura, suite principal con vestidor y baño de mármol. Dos cocheras cubiertas y depósito. Edificio con seguridad 24hs, piscina, gimnasio y salón de eventos.",
+    nuevo: false
+  },
+  {
+    id: 1,
+    title: "Casa con jardín en Villa Morra",
+    price: "USD 290.000",
+    priceNum: 290000,
+    loc: "Villa Morra, Asunción",
+    op: "Venta",
+    tipo: "Casa",
+    badge: "badge-nuevo",
+    badgeTxt: "Nuevo",
+    dorm: 4, banos: 3, sup: "320m²",
+    img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80",
+    desc: "Amplia casa familiar en uno de los barrios más cotizados de Asunción. Planta baja con living-comedor integrado, cocina de isla y patio con jardín paisajístico. Planta alta con 4 dormitorios, todos en suite. Garage doble techado y cuarto de servicio.",
+    nuevo: true
+  },
+  {
+    id: 2,
+    title: "Departamento en Punta Karape",
+    price: "USD 1.200 / mes",
+    priceNum: 1200,
+    loc: "Punta Karape, Asunción",
+    op: "Alquiler",
+    tipo: "Apartamento",
+    badge: "badge-alquiler",
+    badgeTxt: "Alquiler",
+    dorm: 2, banos: 2, sup: "98m²",
+    img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+    desc: "Moderno departamento con vistas al río Paraguay. Terminaciones de primera calidad, living amplio con acceso a balcón, cocina americana equipada. Edificio premium con portería, piscina en terraza y estacionamiento cubierto.",
+    nuevo: false
+  },
+  {
+    id: 3,
+    title: "Casa con piscina en Luque",
+    price: "USD 620.000",
+    priceNum: 620000,
+    loc: "Luque, Central",
+    op: "Venta",
+    tipo: "Casa",
+    badge: "badge-nuevo",
+    badgeTxt: "Nuevo",
+    dorm: 5, banos: 4, sup: "600m²",
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    desc: "Imponente residencia en Luque con terreno de 1.200m² y piscina de diseño. Cinco dormitorios, sala de cine, bodega climatizada y quincho de lujo. Sistema domótico, paneles solares y generador eléctrico. Ideal para familia grande o inversión premium.",
+    nuevo: true
+  },
+  {
+    id: 4,
+    title: "Residencia moderna en San Lorenzo",
+    price: "USD 380.000",
+    priceNum: 380000,
+    loc: "San Lorenzo, Central",
+    op: "Venta",
+    tipo: "Casa",
+    badge: "badge-venta",
+    badgeTxt: "Venta",
+    dorm: 5, banos: 4, sup: "450m²",
+    img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80",
+    desc: "Elegante residencia de arquitectura contemporánea en barrio privado de San Lorenzo. Gran livingcomedor con doble altura, piscina exterior, jardín irrigado y BBQ. Acceso a circuito cerrado de seguridad y portería privada del barrio.",
+    nuevo: false
+  }
+];
+
+// ── RENDER CARDS ──
+function renderCard(p) {
+  return `
+    <div class="prop-card" onclick="openModal(${p.id})">
+      <div class="prop-img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <span class="prop-badge ${p.badge}">${p.badgeTxt}</span>
+        <button class="prop-fav" id="fav-${p.id}" onclick="toggleFav(event, ${p.id})">
+          <i class="ti ti-heart"></i>
+        </button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${p.price}</div>
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-loc"><i class="ti ti-map-pin"></i> ${p.loc}</div>
+        <div class="prop-specs">
+          <span class="spec"><i class="ti ti-bed"></i> ${p.dorm} dorm.</span>
+          <span class="spec"><i class="ti ti-bath"></i> ${p.banos} baños</span>
+          <span class="spec"><i class="ti ti-arrows-maximize"></i> ${p.sup}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGrid(containerId, list) {
+  document.getElementById(containerId).innerHTML = list.map(renderCard).join('');
+}
+
+// ── DATA: AGENTS ──
+const agents = [
+  { name:"Marcos Ruíz",    role:"Gerente de ventas",      img:"https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",  ventas:142, satisf:"98%",  phone:"+595 981 100 200", email:"m.ruiz@altavista.com.py" },
+  { name:"Laura Valiente", role:"Agente senior",           img:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80", ventas:89,  satisf:"96%",  phone:"+595 981 100 201", email:"l.valiente@altavista.com.py" },
+  { name:"Diego Galeano",  role:"Alquileres",              img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",  ventas:210, satisf:"99%",  phone:"+595 981 100 202", email:"d.galeano@altavista.com.py" },
+  { name:"Sofía Paredes",  role:"Inversiones",             img:"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80", ventas:67,  satisf:"100%", phone:"+595 981 100 203", email:"s.paredes@altavista.com.py" },
+  { name:"Ricardo Méndez", role:"Área comercial",          img:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",  ventas:54,  satisf:"95%",  phone:"+595 981 100 204", email:"r.mendez@altavista.com.py" },
+  { name:"Ana Torres",     role:"Tasaciones",              img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",  ventas:320, satisf:"97%",  phone:"+595 981 100 205", email:"a.torres@altavista.com.py" }
+];
+
+function renderAgents() {
+  document.getElementById('agents-grid').innerHTML = agents.map(a => `
+    <div class="agent-flip">
+      <div class="agent-flip-inner">
+        <div class="agent-face">
+          <img class="agent-face-img" src="${a.img}" alt="${a.name}" loading="lazy">
+          <div class="agent-face-body">
+            <div class="agent-face-name">${a.name}</div>
+            <div class="agent-face-role">${a.role}</div>
+            <div class="agent-face-stats">
+              <div class="agent-face-stat"><div class="v">${a.ventas}</div><div class="l">Operac.</div></div>
+              <div class="agent-face-stat"><div class="v">${a.satisf}</div><div class="l">Satisfac.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="agent-back">
+          <img class="agent-back-avatar" src="${a.img}" alt="${a.name}">
+          <div class="agent-back-name">${a.name}</div>
+          <div class="agent-back-role">${a.role}</div>
+          <div class="agent-back-contacts">
+            <div class="agent-contact-row"><i class="ti ti-phone"></i><div class="agent-contact-text"><div class="agent-contact-label">Teléfono</div>${a.phone}</div></div>
+            <div class="agent-contact-row"><i class="ti ti-mail"></i><div class="agent-contact-text"><div class="agent-contact-label">Email</div>${a.email}</div></div>
+          </div>
+          <button class="agent-back-btn" onclick="showPage('contacto')"><i class="ti ti-message"></i> Consultar</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── INIT ──
+renderGrid('grid-inicio', properties.slice(0, 4));
+renderGrid('grid-propiedades', properties);
+document.getElementById('results-count').textContent = properties.length + ' propiedades';
+renderAgents();
+
+// ── NAVIGATION ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'admin') {
+    const loggedIn = sessionStorage.getItem('av_admin') === '1';
+    document.getElementById('admin-login').style.display = loggedIn ? 'none' : 'flex';
+    document.getElementById('admin-panel-wrap').style.display = loggedIn ? 'block' : 'none';
+    if (loggedIn) renderAdminList();
+  }
+}
+
+// ── ADMIN LOGIN ──
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if (u === 'admin' && p === 'altavista2025') {
+    sessionStorage.setItem('av_admin', '1');
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-panel-wrap').style.display = 'block';
+    renderAdminList();
+    err.style.display = 'none';
+    showToast('Bienvenido al panel de administración');
+  } else {
+    err.style.display = 'flex';
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').focus();
+  }
+}
+function doLogout() {
+  sessionStorage.removeItem('av_admin');
+  document.getElementById('admin-panel-wrap').style.display = 'none';
+  document.getElementById('admin-login').style.display = 'flex';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').style.display = 'none';
+  showToast('Sesión cerrada correctamente');
+}
+
+// ── SEARCH / FILTER ──
+function doSearch() {
+  const loc = document.getElementById('search-loc').value.toLowerCase();
+  const op = document.getElementById('search-op').value;
+  const tipo = document.getElementById('search-tipo').value;
+  const precio = parseInt(document.getElementById('search-precio').value) || Infinity;
+  applyFilters(loc, op, tipo, precio);
+  showPage('propiedades');
+}
+function filterProps() {
+  const loc = document.getElementById('p-loc').value.toLowerCase();
+  const op = document.getElementById('p-op').value;
+  const tipo = document.getElementById('p-tipo').value;
+  const precio = parseInt(document.getElementById('p-precio').value) || Infinity;
+  applyFilters(loc, op, tipo, precio);
+}
+function applyFilters(loc, op, tipo, precio) {
+  const filtered = properties.filter(p => {
+    const matchLoc = !loc || p.loc.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc);
+    const matchOp = !op || p.op === op;
+    const matchTipo = !tipo || p.tipo === tipo;
+    const matchPrecio = p.priceNum <= precio;
+    return matchLoc && matchOp && matchTipo && matchPrecio;
+  });
+  renderGrid('grid-propiedades', filtered);
+  document.getElementById('results-count').textContent = filtered.length + ' propiedades';
+  document.getElementById('no-results').style.display = filtered.length ? 'none' : 'block';
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-img').alt = p.title;
+  document.getElementById('modal-price').textContent = p.price;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-loc').innerHTML = '<i class="ti ti-map-pin"></i> ' + p.loc;
+  document.getElementById('m-dorm').textContent = p.dorm;
+  document.getElementById('m-banos').textContent = p.banos;
+  document.getElementById('m-sup').textContent = p.sup;
+  document.getElementById('m-op').textContent = p.op;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target.id === 'modal') closeModal();
+}
+
+// ── FAVORITES ──
+const favs = new Set();
+function toggleFav(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('fav-' + id);
+  if (favs.has(id)) {
+    favs.delete(id);
+    btn.classList.remove('liked');
+    showToast('Propiedad eliminada de favoritos');
+  } else {
+    favs.add(id);
+    btn.classList.add('liked');
+    showToast('Propiedad guardada en favoritos ❤');
+  }
+}
+
+// ── CONTACT FORM ──
+function submitContact() {
+  const nombre = document.getElementById('c-nombre').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  if (!nombre || !email) { showToast('Completá nombre y email para continuar'); return; }
+  document.getElementById('contact-form-wrap').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+  showToast('Mensaje enviado con éxito');
+}
+
+// ── ADMIN TABS ──
+function switchAdminTab(tab) {
+  ['nueva','lista','clientes','visitas'].forEach(t => {
+    document.getElementById('admin-tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.admin-menu-item').forEach((el, i) => {
+    el.classList.toggle('active', ['nueva','lista','clientes','visitas'][i] === tab);
+  });
+  if (tab === 'lista') renderAdminList();
+}
+
+function renderAdminList() {
+  const imgs = {
+    0: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=120&q=60",
+    1: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=120&q=60",
+    2: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=120&q=60",
+    3: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=120&q=60",
+    4: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=120&q=60"
+  };
+  document.getElementById('admin-list').innerHTML = properties.map(p => `
+    <div class="admin-prop-row">
+      <img src="${imgs[p.id]}" alt="${p.title}">
+      <div class="admin-prop-info">
+        <div class="admin-prop-title">${p.title}</div>
+        <div class="admin-prop-meta">${p.op} · ${p.tipo} · ${p.loc}</div>
+      </div>
+      <span class="admin-prop-price">${p.price}</span>
+      <div class="admin-prop-actions">
+        <button class="btn-icon" title="Editar"><i class="ti ti-edit"></i></button>
+        <button class="btn-icon danger" title="Eliminar"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+// ── PUBLISH ──
+function publishProp() {
+  const titulo = document.getElementById('a-titulo').value.trim();
+  if (!titulo) { showToast('Ingresá un título para la propiedad'); return; }
+  showToast('Propiedad "' + titulo + '" publicada con éxito');
+  ['a-titulo','a-precio','a-barrio','a-sup','a-dorm','a-banos','a-desc'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Keyboard close modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
